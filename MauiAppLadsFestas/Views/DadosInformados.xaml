@@ -2,11 +2,87 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MauiAppLadsFestas.Views.DadosInformados"
-             Title="DadosInformados">
-    <VerticalStackLayout>
+             Title="DadosInformados"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#660033"
+             Padding="10">
+    
+    <VerticalStackLayout 
+        VerticalOptions="Center" 
+        Spacing="5">
+
         <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
+            x:Name="lblNome"
+            TextColor="#daa520"
+            FontAttributes="Bold"
+            FontSize="15"
+            HorizontalOptions="Center"/>
+
+        <Label 
+            Text="Preencha os campos abaixo e saiba a quantidade necessária de salgados para sua festa e valor total."
+            TextColor="#daa520"
+            FontAttributes="Bold"
+            FontSize="10"
+            HorizontalOptions="Center"/>
+
+        <Frame>
+            <VerticalStackLayout Spacing="5">
+
+                <Label 
+                    Text="Tipo de Festa:" 
+                    FontSize="15"
+                    FontAttributes="Bold"/>
+                <Entry 
+                    x:Name="txt_tipoDeFesta" 
+                    Placeholder="Ex: Casamento" />
+
+                <Label 
+                    Text="Quantidade de Convidados:"
+                    FontSize="15"
+                    FontAttributes="Bold"/>
+                <Entry 
+                    x:Name="quantidadeConvidados" 
+                    Placeholder="Ex: 150 "
+                    Keyboard="Numeric" />
+
+                <Label 
+                    Text="Valor do Salgado (preço unitário):" 
+                    FontSize="15"
+                    FontAttributes="Bold"/>
+                <Entry 
+                    x:Name="valorUnitario" 
+                    Placeholder="Ex: 0,50"
+                    Keyboard="Numeric" />
+
+                <Label 
+                    Text="Data do Evento:" 
+                    FontSize="15"
+                    FontAttributes="Bold"/>
+                
+                <DatePicker
+                    TextColor="#660033"
+                    x:Name="dataEvento"
+                    DateSelected="dataEvento_DateSelected"
+                    Format="dd/MM/yyyy" />
+
+                <Button 
+                    Text="Calcular"
+                    x:Name="btnCalcular" 
+                    Clicked="btnCalcular_Clicked"/>
+
+            </VerticalStackLayout>
+        </Frame>
+
+                <Button
+                    x:Name="btnVoltar"
+                    Text="Voltar"
+                    BackgroundColor="white"
+                    TextColor="#660033"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    Clicked="btnVoltar_Clicked"
+                    HorizontalOptions="Start"
+                    Padding="10"/>
+            
     </VerticalStackLayout>
 </ContentPage>

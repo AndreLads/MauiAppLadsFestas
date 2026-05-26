@@ -1,10 +1,30 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using MauiAppLadsFestas.Models;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace MauiAppLadsFestas
 {
     public partial class App : Application
     {
-        [Obsolete]
+        public List<Tipo> TiposSalgados = new List<Tipo>
+        {
+            new Tipo()
+            {
+                Descricao = "Congelado",
+                Churros = 70.00,
+                Pastel = 50.00
+            },
+
+            new Tipo()
+            {
+                Descricao = "Frito",
+                Churros = 80.00,
+                Pastel = 60.00
+            },
+        };
+
+
+
+        
         public App()
         {
             InitializeComponent();
